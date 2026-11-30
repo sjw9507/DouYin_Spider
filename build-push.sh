@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 REGISTRY="${REGISTRY:-registry.cn-shanghai.aliyuncs.com}"
 NAMESPACE="${NAMESPACE:-yanfang}"
 IMAGE="${IMAGE:-spider-douyin}"
-TAG="${TAG:-1.0.0}"
+TAG="${TAG:-1.0.1}"
 
 FULL_IMAGE="$REGISTRY/$NAMESPACE/$IMAGE:$TAG"
 
