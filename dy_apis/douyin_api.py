@@ -2647,6 +2647,8 @@ class DouyinAPI:
             video_work_list.extend(video_works)
             if res_json["has_more"] != 1 or len(video_work_list) >= num:
                 break
+            if not search_id:
+                raise RuntimeError("抖音未返回下一页的 search_id")
             offset = str(int(offset) + int(count))
         if len(video_work_list) > num:
             video_work_list = video_work_list[:num]
@@ -2705,10 +2707,10 @@ class DouyinAPI:
         params.add_param("fp", auth.cookie['s_v_web_id'])
         resp = requests.get(f'{DouyinAPI.douyin_url}{api}', headers=headers.get(), cookies=auth.cookie,
                             params=params.get(), verify=False)
-        search_id = resp.headers["X-Tt-Logid"]
         check_risk_response(resp)
         json_data = resp.json()
-        return search_id, json_data["guide_search_words"], json_data
+        guide_search_words = json_data.get("guide_search_words") if isinstance(json_data, dict) else None
+        return resp.headers.get("X-Tt-Logid", ""), guide_search_words, json_data
 
 
 if __name__ == '__main__':
