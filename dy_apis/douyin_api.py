@@ -299,7 +299,7 @@ class DouyinAPI:
         params.add_param("channel", "channel_pc_web")
         params.add_param("aweme_id", aweme_id)
         params.add_param("cursor", cursor)
-        params.add_param("count", "5")
+        params.add_param("count", "50")
         params.add_param("item_type", "0")
         # whale_cut_token / rcFT 是**空值字段**，浏览器确实发（`whale_cut_token=&...&rcFT=`）。
         # 别再用 parse_qsl 的默认行为去判断"浏览器发没发"——它会静默丢掉空值字段。
